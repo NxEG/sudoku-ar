@@ -10,8 +10,8 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <script>/* data-theme هو مصدر الحقيقة: ?theme=dark|light بيفرض، وبعده الاختيار المحفوظ، وبعده تفضيل النظام (CSS) */
-try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light')?q:localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=c9ef2ca7">
+try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light')?q:localStorage.getItem('sudoku-ar-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=b7f5e9d0">
 <link rel="canonical" href="https://nxeg.github.io/sudoku-ar/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -91,11 +91,11 @@ try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q
     <p class="fine">مبني على مولّد ألغاز مفتوح المصدر <a href="https://github.com/petewritescode/sudoku-gen" rel="noopener">sudoku-gen</a> (رخصة MIT). التفاصيل في NOTICE.txt.</p>
   </footer>
 </div>
-<script src="vendor/sudoku-gen.js?v=c9ef2ca7"></script>
-<script src="app.js?v=c9ef2ca7"></script>
+<script src="vendor/sudoku-gen.js?v=b7f5e9d0"></script>
+<script src="app.js?v=b7f5e9d0"></script>
 <script>
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=c9ef2ca7').catch(function () {}); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=b7f5e9d0').catch(function () {}); });
   }
 </script>
 </body>
