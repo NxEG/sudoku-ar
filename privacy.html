@@ -9,8 +9,9 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=6af8f88b">
+<script>/* data-theme هو مصدر الحقيقة: ?theme=dark|light بيفرض، وبعده الاختيار المحفوظ، وبعده تفضيل النظام (CSS) */
+try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light')?q:localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=c9ef2ca7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="الخصوصية — سُدُوكو">
 <meta property="og:description" content="مفيش جمع بيانات ومفيش إرسال لأي سيرفر: كل حاجة على جهازك.">

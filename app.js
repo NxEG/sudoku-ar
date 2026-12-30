@@ -296,8 +296,9 @@
   if (!btn) return;
   var root = document.documentElement;
   function isDark() {
-    return root.dataset.theme === 'dark' ||
-      (!root.dataset.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (root.dataset.theme === 'dark') return true;
+    if (root.dataset.theme === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
   function sync() {
     btn.textContent = isDark() ? 'نهاري' : 'ليلي';
@@ -307,6 +308,12 @@
     var next = isDark() ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
+    /* لو ?theme= موجود، نحدّثه عشان الـreload مايرجعش للقيمة القديمة */
+    try {
+      if (new URLSearchParams(location.search).has('theme')) {
+        var u = new URL(location.href); u.searchParams.set('theme', next); history.replaceState(null, '', u);
+      }
+    } catch (e) {}
     sync();
   });
   if (window.matchMedia) {
