@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <script>/* data-theme هو مصدر الحقيقة: ?theme=dark|light بيفرض، وبعده الاختيار المحفوظ، وبعده تفضيل النظام (CSS) */
-try{var q=new URLSearchParams(location.search).get('theme');var t=(q==='dark'||q==='light')?q:localStorage.getItem('sudoku-ar-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+try{var q=new URLSearchParams(location.search).get('theme');var K='sudoku-ar-theme';try{var old=localStorage.getItem('theme');if(old!==null){localStorage.setItem(K,old);localStorage.removeItem('theme');}}catch(e){}var t=(q==='dark'||q==='light')?q:localStorage.getItem(K);if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=b7f5e9d0">
 <link rel="canonical" href="https://nxeg.github.io/sudoku-ar/">
 <meta name="robots" content="index, follow, max-image-preview:large">
