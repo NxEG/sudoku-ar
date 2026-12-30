@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سُدُوكو — لغز عربي جديد كل مرة، بدون إنترنت</title>
+<meta name="description" content="سُدُوكو: ولّد لغز سودوكو جديد بمستويات مختلفة، املأه بالأرقام العربية، مع ملاحظات بالقلم، مؤقّت، وعدّاد أخطاء. يعمل بدون إنترنت وبلا حساب.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="styles.css?v=6de54313">
+<link rel="canonical" href="https://nxeg.github.io/sudoku-ar/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سُدُوكو">
+<meta property="og:title" content="سُدُوكو — لغز عربي جديد كل مرة، بدون إنترنت">
+<meta property="og:description" content="ولّد لغز سودوكو جديد بمستويات مختلفة، املأه بالأرقام العربية، مع ملاحظات بالقلم ومؤقّت وعدّاد أخطاء. يعمل بدون إنترنت وبلا حساب.">
+<meta property="og:url" content="https://nxeg.github.io/sudoku-ar/">
+<meta property="og:image" content="https://nxeg.github.io/sudoku-ar/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سُدُوكو — لغز عربي جديد كل مرة، بدون إنترنت">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سُدُوكو — لغز عربي جديد كل مرة">
+<meta name="twitter:description" content="سودوكو بمستويات، أرقام عربية، ملاحظات بالقلم، مؤقّت — بدون إنترنت وبلا حساب.">
+<meta name="twitter:image" content="https://nxeg.github.io/sudoku-ar/assets/img/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"سُدُوكو","alternateName":"Sudoku AR","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"requires JavaScript","inLanguage":"ar","url":"https://nxeg.github.io/sudoku-ar/","description":"لعبة سودوكو عربية تعمل بدون إنترنت: ألغاز جديدة بمستويات مختلفة، أرقام عربية، ملاحظات بالقلم، مؤقّت وعدّاد أخطاء.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <h1>سُدُوكو</h1>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="stat"><span class="k">الوقت</span><b id="clock">٠٠:٠٠</b></span>
+      <span class="stat"><span class="k">أخطاء</span><b id="mistakes">٠</b></span>
+      <span class="stat"><span class="k">المستوى</span><b id="levelLabel">سهل</b></span>
+    </div>
+  </header>
+
+  <section class="boardwrap">
+    <div id="board" class="board" role="grid" aria-label="شبكة السودوكو"></div>
+    <div id="banner" class="banner" hidden>
+      <b>خلصت اللغز</b>
+      <span id="bannerSub"></span>
+      <button id="bannerBtn" class="btn primary" type="button">لغز جديد</button>
+    </div>
+  </section>
+
+  <section class="pad" aria-label="لوحة الأرقام">
+    <div class="nums" id="nums"></div>
+    <div class="tools">
+      <button id="pencil" class="btn" type="button" aria-pressed="false">✎ ملاحظات</button>
+      <button id="erase" class="btn" type="button">⌫ مسح</button>
+      <button id="undo" class="btn" type="button">↶ تراجع</button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <label class="field">
+      <span>المستوى</span>
+      <select id="level">
+        <option value="easy" selected>سهل</option>
+        <option value="medium">متوسط</option>
+        <option value="hard">صعب</option>
+        <option value="expert">خبير</option>
+      </select>
+    </label>
+    <button id="newgame" class="btn primary" type="button">لغز جديد</button>
+    <button id="print" class="btn" type="button">طباعة</button>
+  </section>
+
+  <footer class="foot">
+    <p>يعمل بدون إنترنت · بلا حساب · بلا إعلانات · كل حاجة على جهازك</p>
+    <p class="fine">مبني على مولّد ألغاز مفتوح المصدر <a href="https://github.com/petewritescode/sudoku-gen" rel="noopener">sudoku-gen</a> (رخصة MIT). التفاصيل في NOTICE.txt.</p>
+  </footer>
+</div>
+<script src="vendor/sudoku-gen.js?v=6de54313"></script>
+<script src="app.js?v=6de54313"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=6de54313').catch(function () {}); });
+  }
+</script>
+</body>
+</html>

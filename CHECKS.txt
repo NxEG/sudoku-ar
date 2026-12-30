@@ -1,0 +1,17 @@
+CHECKS — مخرَج بوابات البناء الحرفى (بدون وقت، عشان الزيب يفضل حتمى؛ التاريخ فى BUILD.txt)
+
+## stamp_version.py (رقم الإصدار على كل أصل)
+V=6de54313  (من 5 أصل)
+
+## node --check app.js
+OK: syntax
+
+## check_head.py
+canonical=1 robots=1 og=10 twitter=4 ld+json=1
+PASS: الهيد كامل
+
+## check_sitemap.py
+locs=1 pages=1
+PASS: السايتماب صالح ومطابق
+
+## كل بوابة لازم تعدّى — أى FAIL بيوقف النشر.
