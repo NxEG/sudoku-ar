@@ -103,3 +103,32 @@ body{
   .cell[data-box="3"],.cell[data-box="4"],.cell[data-box="5"]{border-bottom:2px solid #000}
   .cell.sel,.cell.peer{background:transparent !important; outline:none !important}
 }
+:root[data-theme="dark"]{
+  --bg:#0f1518; --card:#151d21; --ink:#e8eef0; --muted:#a9b6bb;
+  --line:#2a3539; --line-strong:#e8eef0; --accent:#2dd4bf; --accent-ink:#062a26;
+  --given:#e8eef0; --user:#5eead4; --bad:#f87171; --sel:#1d3b39; --peer:#17262a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1518; --card:#151d21; --ink:#e8eef0; --muted:#a9b6bb;
+    --line:#2a3539; --line-strong:#e8eef0; --accent:#2dd4bf; --accent-ink:#062a26;
+    --given:#e8eef0; --user:#5eead4; --bad:#f87171; --sel:#1d3b39; --peer:#17262a;
+  }
+}
+
+/* زرار الوضع الليلي */
+.theme{
+  background:var(--card); color:var(--ink); border:1px solid var(--line);
+  border-radius:10px; min-height:38px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer;
+}
+.theme:focus-visible{outline:3px solid var(--accent,var(--brand)); outline-offset:2px}
+
+/* قسم الخصوصية داخل الصفحة */
+.privacy{
+  margin-top:16px; padding:12px 14px; border:1px solid var(--line);
+  border-radius:var(--radius); background:var(--card);
+}
+.privacy h2{font-size:15px; margin:0 0 6px}
+.privacy p{margin:0 0 6px; font-size:13px; color:var(--muted)}
+.privacy p:last-child{margin-bottom:0}
+.privacy b{color:var(--ink)}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخصوصية — سُدُوكو</title>
+<meta name="description" content="سياسة الخصوصية في سُدُوكو: التطبيق مابيجمعش بيانات، مابيبعتش حاجة لأي سيرفر، وكل حاجة على جهازك.">
+<link rel="canonical" href="https://nxeg.github.io/sudoku-ar/privacy.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=e6a76ba2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الخصوصية — سُدُوكو">
+<meta property="og:description" content="مفيش جمع بيانات ومفيش إرسال لأي سيرفر: كل حاجة على جهازك.">
+<meta property="og:url" content="https://nxeg.github.io/sudoku-ar/privacy.html">
+<meta property="og:locale" content="ar_EG">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="34" height="34"><h1>الخصوصية — سُدُوكو</h1></div>
+    <button id="themeBtn" class="theme" type="button" aria-pressed="false">ليلي</button>
+  </header>
+  <main>
+    <section class="privacy">
+      <p><b>التطبيق مابيجمعش بيانات · مابيبعتش حاجة لأي سيرفر · كل حاجة على جهازك · بلا حسابات ولا إعلانات.</b></p>
+      <p>مفيش تحليلات ولا تتبّع ولا أي خدمة خارجية: مفيش خطوط من سيرفر تاني، ولا صور من شبكة توصيل، ولا طلبات لأي دومين غير الدومين اللي فتحت منه الصفحة.</p>
+      <p>اللي بيتحفظ على جهازك: <b>اللغز الحالي وحلّه والمؤقّت وعدّاد الأخطاء</b> — في تخزين المتصفح المحلي (localStorage)، ومابيخرجش من جهازك. تقدر تمسحه في أي وقت من إعدادات المتصفح («امسح بيانات الموقع»).</p>
+      <p>بعد أول فتحة، ملفات التطبيق بتتخزن في كاش المتصفح عشان يشتغل بدون إنترنت. الكاش ده على جهازك برضه، وبيتحدّث لما تفتح الصفحة وانت متصل.</p>
+      <p>مفيش حسابات ولا تسجيل، ومفيش أي بيانات بتتبعت لأي حد.</p>
+      <p><a href="./">رجوع للتطبيق</a></p>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  function isDark() {
+    return root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function sync() { btn.textContent = isDark() ? 'نهاري' : 'ليلي'; btn.setAttribute('aria-pressed', String(isDark())); }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -9,7 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=6de54313">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=e6a76ba2">
 <link rel="canonical" href="https://nxeg.github.io/sudoku-ar/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -43,7 +44,8 @@
       <span class="stat"><span class="k">أخطاء</span><b id="mistakes">٠</b></span>
       <span class="stat"><span class="k">المستوى</span><b id="levelLabel">سهل</b></span>
     </div>
-  </header>
+    <button id="themeBtn" class="theme" type="button" aria-pressed="false">ليلي</button>
+</header>
 
   <section class="boardwrap">
     <div id="board" class="board" role="grid" aria-label="شبكة السودوكو"></div>
@@ -77,16 +79,22 @@
     <button id="print" class="btn" type="button">طباعة</button>
   </section>
 
-  <footer class="foot">
-    <p>يعمل بدون إنترنت · بلا حساب · بلا إعلانات · كل حاجة على جهازك</p>
+    <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">الخصوصية</h2>
+    <p><b>التطبيق مابيجمعش بيانات · مابيبعتش حاجة لأي سيرفر · كل حاجة على جهازك · بلا حسابات ولا إعلانات.</b></p>
+    <p>مفيش تحليلات ولا خدمات خارجية. اللي بيتحفظ على جهازك: اللغز الحالي وحلّه والمؤقّت وعدّاد الأخطاء — وتقدر تمسحه من إعدادات المتصفح. <a href="privacy.html">التفاصيل</a></p>
+  </section>
+
+<footer class="foot">
+    <p><a href="privacy.html">الخصوصية</a> · يعمل بدون إنترنت · بلا حساب · بلا إعلانات · كل حاجة على جهازك</p>
     <p class="fine">مبني على مولّد ألغاز مفتوح المصدر <a href="https://github.com/petewritescode/sudoku-gen" rel="noopener">sudoku-gen</a> (رخصة MIT). التفاصيل في NOTICE.txt.</p>
   </footer>
 </div>
-<script src="vendor/sudoku-gen.js?v=6de54313"></script>
-<script src="app.js?v=6de54313"></script>
+<script src="vendor/sudoku-gen.js?v=e6a76ba2"></script>
+<script src="app.js?v=e6a76ba2"></script>
 <script>
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=6de54313').catch(function () {}); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=e6a76ba2').catch(function () {}); });
   }
 </script>
 </body>

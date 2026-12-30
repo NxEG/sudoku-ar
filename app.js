@@ -289,3 +289,28 @@
     });
   }
 })();
+
+/* الوضع الليلي: الاختيار بيتحفظ، وبيتحترم بعد الـreload؛ ولو مفيش اختيار بنمشى ورا تفضيل النظام. */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var root = document.documentElement;
+  function isDark() {
+    return root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function sync() {
+    btn.textContent = isDark() ? 'نهاري' : 'ليلي';
+    btn.setAttribute('aria-pressed', String(isDark()));
+  }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  if (window.matchMedia) {
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {}
+  }
+  sync();
+})();
